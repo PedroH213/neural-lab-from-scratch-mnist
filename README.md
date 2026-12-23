@@ -1,5 +1,11 @@
 # Neural Lab
 
+## 🌐 Visualizador online
+
+[**Abrir Neural Lab no Netlify**](https://resilient-gelato-9fbfe2.netlify.app)
+
+O endereço foi criado por uma publicação temporária do Netlify. O acesso pode exigir que o proprietário ative a publicação permanente.
+
 **Uma rede neural implementada do zero, com backpropagation verificável e visualização interativa do treinamento.**
 
 ![Prévia do visualizador](web/preview.png)
