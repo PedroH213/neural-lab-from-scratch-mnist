@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Neural Lab — MNIST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 8L16 5 26 11 17 17 6 8 8 24 17 17 25 25 26 11M8 24L25 25"/><g><circle cx="6" cy="8" r="2.5"/><circle cx="16" cy="5" r="2.5"/><circle cx="26" cy="11" r="2.5"/><circle cx="17" cy="17" r="2.5"/><circle cx="8" cy="24" r="2.5"/><circle cx="25" cy="25" r="2.5"/></g></svg></span> Neural <b>Lab</b></div>
+    <div class="top-meta"><span class="status-dot"></span> Experimento 001 <span class="divider"></span> MNIST</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span class="line"></span> LABORATÓRIO DE APRENDIZADO</div>
+      <h1>Por dentro da rede neural<span>.</span></h1>
+      <p>Explore como uma rede aprende a reconhecer dígitos, etapa por etapa.</p>
+      <div class="tags"><span>784 → 64 → 10</span><span>ReLU + Softmax</span><span>Backpropagation manual</span></div>
+    </section>
+    <section class="player" aria-label="Controles de reprodução">
+      <button id="play" class="play" aria-label="Reproduzir">▶</button>
+      <div class="timeline"><div class="timeline-label"><strong>Reprodução do treino</strong><span id="frameLabel"></span></div>
+        <input id="seek" type="range" min="0" value="0" aria-label="Quadro do treinamento">
+      </div>
+      <button id="reset" class="subtle" title="Voltar ao início" aria-label="Voltar ao início">↺</button>
+    </section>
+    <section class="metrics" aria-label="Métricas do quadro">
+      <article class="metric"><div class="metric-label"><span class="mini-icon coral">∿</span> Perda de validação</div><strong id="loss">—</strong><small>Entropia cruzada</small></article>
+      <article class="metric"><div class="metric-label"><span class="mini-icon mint">◎</span> Acurácia de validação</div><strong id="accuracy">—</strong><small>1.000 imagens reservadas</small></article>
+      <article class="metric"><div class="metric-label"><span class="mini-icon violet">∇</span> Norma do gradiente</div><strong id="gradient">—</strong><small>Norma L2 do último lote</small></article>
+    </section>
+    <section class="panels">
+      <article class="panel chart-panel">
+        <div class="panel-head"><div><div class="eyebrow">01 / EVOLUÇÃO</div><h2>Curva de aprendizado</h2></div></div>
+        <div class="tabs" role="group" aria-label="Métrica do gráfico">
+          <button data-metric="loss" class="active">Perda</button><button data-metric="accuracy">Acurácia</button><button data-metric="gradient_norm">Gradiente</button>
+        </div>
+        <svg id="chart" viewBox="0 0 560 258" role="img" aria-label="Gráfico da evolução da métrica"></svg>
+        <div class="chart-foot"><span><i></i> <span id="chartLegend">Validação / etapas registradas</span></span><span id="chartStep"></span></div>
+      </article>
+      <article class="panel weight-panel">
+        <div class="eyebrow">02 / PARÂMETROS</div><h2>Mapa de pesos</h2>
+        <p class="muted">Conexões dos pixels com um dos 6 neurônios ocultos selecionados.</p>
+        <div class="weight-body">
+          <canvas id="weights" width="280" height="280" aria-label="Mapa 28 por 28 dos pesos"></canvas>
+          <div class="weight-controls"><span class="eyebrow">NEURÔNIO</span><strong id="neuronLabel">01</strong>
+            <div><button id="prev" aria-label="Neurônio anterior">‹</button><button id="next" aria-label="Próximo neurônio">›</button></div>
+          </div>
+        </div>
+        <div class="scale"><span>Negativo</span><div></div><span>Positivo</span></div>
+        <small id="weightRange" class="muted"></small>
+      </article>
+    </section>
+    <article class="panel samples-panel">
+      <div class="eyebrow">03 / INFERÊNCIA</div><h2>Dígitos em análise</h2>
+      <p class="muted">Selecione uma imagem de validação para ver as probabilidades previstas neste quadro.</p>
+      <div class="sample-layout"><div id="samples" class="samples"></div>
+        <div class="prediction"><div id="predictionTitle"></div><div id="probabilities"></div></div>
+      </div>
+    </article>
+    <footer><span>Neural Lab · MNIST</span><span id="testResult"></span></footer>
+  </main>
+  <script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
